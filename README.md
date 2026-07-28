@@ -1,42 +1,85 @@
-# .
+# Crawler (Frontend)
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 + TypeScript frontend built with Vite and Element Plus, for the crawler project.
 
-## Recommended IDE Setup
+## Tech Stack
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Framework:** Vue 3
+- **Language:** TypeScript
+- **Build Tool:** Vite 8
+- **UI Library:** Element Plus
+- **HTTP Client:** Axios
+- **Type Checking:** vue-tsc
 
-## Recommended Browser Setup
+## Prerequisites
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- [Node.js](https://nodejs.org/) `^22.18.0` or `>=24.12.0`
+- npm (bundled with Node.js)
 
-## Type Support for `.vue` Imports in TS
+Check your versions:
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
+```bash
+node -v
+npm -v
 ```
 
-### Compile and Hot-Reload for Development
+## Installation
 
-```sh
+1. **Clone the repository**
+
+```bash
+   git clone <your-repository-url>
+   cd crawler
+```
+
+2. **Install dependencies**
+
+```bash
+   npm install
+```
+
+3. **Set up environment variables** (if needed)
+
+   Create a `.env` file in the project root for API endpoints or other config:
+
+```env
+   VITE_API_BASE_URL=http://localhost:3000
+```
+
+   > Adjust based on what your app actually reads via `import.meta.env`.
+
+## Running the Project
+
+### Development mode
+
+Starts the Vite dev server with hot-reload:
+
+```bash
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### Type checking
 
-```sh
+Runs `vue-tsc` to check types across `.vue` and `.ts` files:
+
+```bash
+npm run type-check
+```
+
+### Production build
+
+Type-checks and builds the app for production (output in `dist/`):
+
+```bash
 npm run build
 ```
+
+### Preview production build
+
+Serves the built app locally to preview the production output:
+
+```bash
+npm run preview
+```
+
+## Project Structure
