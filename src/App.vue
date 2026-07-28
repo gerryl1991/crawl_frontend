@@ -38,7 +38,7 @@
     </el-form-item>
 
     <div style="display: flex; justify-content: center; margin-top: 30px;">
-      <el-button @click="crawl" type="success">Search</el-button>
+      <el-button :loading="isLoading" @click="crawl" type="success">Search</el-button>
       <el-button
         type="primary"
         :disabled="tableData.length === 0"
@@ -51,7 +51,7 @@
   </el-form>
 
 
-  <el-table :data="tableData" stripe style="width: 100%">
+  <el-table v-loading="isLoading" :data="tableData" stripe style="width: 100%">
     <el-table-column prop="label" label="Name">
       <template #default="{ row }">
       <el-link :href="targetUrl + row.link" target="_blank">{{ row.label }}</el-link>
@@ -68,7 +68,6 @@ import type { FormInstance, FormRules } from 'element-plus'
 import { applicationTypes } from './options.ts'
 import { crawlSite, uploadFiles } from './api/'
 
-
 interface Form { 
   dateRange: string[] | null,
   applicationType: string[]
@@ -80,6 +79,8 @@ interface Result {
   date: string,
   submitter: string
 }
+
+const isLoading = ref<boolean>(false)
 
 const targetUrl = "https://apps.cer-rec.gc.ca"
 
@@ -116,10 +117,13 @@ const crawl = async () => {
   if (!valid) return
 
   try {
+    isLoading.value = true
     const data = await crawlSite(form)
     tableData.value = data.records
   } catch (error) {
     console.log(error)
+  } finally {
+    isLoading.value = false
   }
 }
 
